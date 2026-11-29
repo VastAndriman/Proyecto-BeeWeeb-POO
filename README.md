@@ -5,10 +5,11 @@ validación de cruces y aforo.
 
 ## Instalación
 
-1. Instala Python 3.13 y las dependencias: `pip install -r requirements.txt`.
+1. Instala Python 3.13 y las dependencias: `py -m pip install -r requirements.txt`
+   en Windows (`python -m pip install -r requirements.txt` en otros sistemas).
 2. Copia `.env.example` a `.env` y coloca la URL y la clave pública de Supabase.
    La clave `service_role` nunca debe ir en esta aplicación.
-3. Ejecuta `python main.py`.
+3. Ejecuta `py main.py` en Windows (`python main.py` en otros sistemas).
 
 ## Migración de la base existente
 
@@ -38,6 +39,14 @@ y aplica en su SQL Editor, en este orden:
    horarios existentes quedan Publicados; conserva las restricciones de roles y
    valida aforo y cruces al publicar un borrador.
 9. `supabase_indice_sesiones.sql`: indexa la relación entre sesiones y usuarios.
+10. `supabase_gestion_usuarios.sql`: permite al administrador cambiar roles desde
+    BeeWeek, registra el cambio y cierra las sesiones anteriores de esa cuenta.
+11. `supabase_inscripciones.sql`: registra inscripciones y retiros del estudiante,
+    comprueba cupos y cruces de horario, y conserva el historial de retiros.
+12. `supabase_clases_docente.sql`: vincula una cuenta a su ficha docente solo con
+    autorización del administrador y muestra únicamente sus clases y alumnos.
+13. `supabase_asistencia.sql`: permite al docente marcar asistencia por fecha;
+    el estudiante ve su historial y el administrador un resumen por clase.
 
 Las migraciones se aplican de forma transaccional con la herramienta de Supabase.
 Si alguna falla, revisa el mensaje y corrige el problema antes de iniciar la
@@ -46,9 +55,9 @@ antiguo script de autenticación que permitía consultar la tabla de usuarios.
 
 ## Comprobaciones
 
-- `python -m unittest discover -s tests -v` comprueba la ruta de acceso protegida
-  y la relación estudiante-curso sin modificar la base.
-- `python test_conexion.py` comprueba la conexión con una consulta de solo lectura.
+- `py -m unittest discover -s tests -v` ejecuta las pruebas locales sin modificar
+  la base (`python` en lugar de `py` fuera de Windows).
+- `py test_conexion.py` comprueba la conexión sin crear registros.
 
 En **Reportes**, genera primero la vista de horarios o aulas, elige **CSV** o
 **PDF** y pulsa **Exportar reporte**. CSV se abre en Excel y mantiene la
@@ -69,10 +78,34 @@ disponibilidad** con el aforo o el primer cruce detectado. Esta vista usa los
 datos cargados; Supabase valida otra vez al guardar para contemplar cambios
 hechos por otra persona.
 
-Para una demostración breve: inicia como Administrador, revisa las métricas,
-busca una materia en el historial, cambia día u hora para ver la disponibilidad,
-abre el calendario y genera el Resumen Institucional en CSV o PDF. Después
-entra como Estudiante y comprueba que solo aparecen las opciones de consulta.
+## Demostración de los tres roles
+
+La base BeeWeeb usada para la exposición tiene datos ficticios: cinco docentes,
+cinco materias de Ingeniería de Software, dos paralelos, dos aulas y diez
+horarios publicados. Cinco cuentas docentes están vinculadas a sus fichas y
+cinco estudiantes tienen materias y asistencia de ejemplo. Las contraseñas de
+estas cuentas se guardan **fuera del repositorio** en
+`C:\Users\Javier\Documents\beeweek_credenciales_demo.txt`.
+
+1. **Administrador:** entra con tu cuenta habitual. En Gestión de Usuarios
+   puedes revisar las cuentas docentes y sus vínculos. En Asistencia se muestra
+   un resumen. En Reportes puedes exportar CSV o PDF.
+2. **Estudiante:** entra, por ejemplo, con `demo_camila`. En Mis materias verás
+   sus inscripciones. Puedes retirarte de una materia y volver a inscribirte;
+   Mi asistencia conserva los registros de clases anteriores.
+3. **Docente:** entra, por ejemplo, con `demo_sofia`. Mis clases muestra sus
+   horarios y alumnos. En Asistencia selecciona una clase y carga estudiantes;
+   la fecha se propone según el día de esa clase. Puedes corregir el estado de
+   asistencia y guardarlo.
+
+No compartas el archivo de contraseñas al subir el proyecto. El registro
+público solo ofrece Docente y Estudiante; los cambios de rol los autoriza un
+Administrador desde Gestión de Usuarios.
+
+En el plan gratuito de Supabase no hay copia automática diaria de la base.
+Antes de la entrega final, exporta una copia con `supabase db dump` si tienes
+configurada la CLI y la contraseña de la base. Consulta la guía oficial:
+https://supabase.com/docs/guides/platform/backups
 
 ## Patrones creacionales
 
