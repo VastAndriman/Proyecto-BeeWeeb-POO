@@ -3,6 +3,9 @@
 Aplicación de escritorio para registrar recursos académicos y crear horarios con
 validación de cruces y aforo.
 
+Para la entrega, consulta la [guía de exposición](docs/GUIA_EXPOSICION.md) y la
+[documentación técnica](docs/DOCUMENTACION_TECNICA.md).
+
 ## Instalación
 
 1. Instala Python 3.13 y las dependencias: `py -m pip install -r requirements.txt`
