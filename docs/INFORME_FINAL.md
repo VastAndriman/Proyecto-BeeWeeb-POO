@@ -85,28 +85,54 @@ La POO organiza información y comportamiento en clases. La abstracción conserv
 
 ## 7. Análisis de requerimientos
 
-**Requerimientos funcionales implementados.**
+Los requisitos funcionales describen acciones observables del sistema. Los no funcionales describen condiciones de calidad y restricciones bajo las cuales se ejecutan esas acciones. Se enumeran por separado para que cada punto pueda comprobarse durante la sustentación.
 
-| Código | Requerimiento | Rol |
+**Requisitos funcionales implementados.**
+
+| Código | Actor | Función y criterio de aceptación |
 | --- | --- | --- |
-| RF-01 | Registrar e iniciar sesión con una cuenta autorizada. | Todos |
-| RF-02 | Mostrar menús y operaciones según el rol. | Todos |
-| RF-03 | Consultar calendario semanal de horarios publicados. | Todos |
-| RF-04 | Gestionar aulas, docentes, estudiantes, materias y cursos. | Administrador |
-| RF-05 | Crear, editar, cancelar y eliminar horarios según sus reglas. | Administrador |
-| RF-06 | Detectar cruces de aula, docente o curso y aforo insuficiente. | Administrador |
-| RF-07 | Consultar y cambiar roles; vincular cuenta y ficha docente. | Administrador |
-| RF-08 | Generar reportes y exportar CSV o PDF. | Administrador |
-| RF-09 | Consultar clases asignadas y sus estudiantes. | Docente |
-| RF-10 | Registrar asistencia por clase y fecha. | Docente |
-| RF-11 | Consultar materias disponibles e inscribirse o retirarse. | Estudiante |
-| RF-12 | Consultar historial personal de asistencia. | Estudiante |
+| RF-01 | Todos | Iniciar sesión con usuario o correo y contraseña válidos; ante credenciales incorrectas, mostrar un error y no abrir el panel. |
+| RF-02 | Todos | Registrar una cuenta pública como Docente o Estudiante; la pantalla de registro no permite asignarse el rol Administrador. |
+| RF-03 | Todos | Cerrar sesión y regresar al acceso; una sesión cerrada no debe autorizar nuevas operaciones. |
+| RF-04 | Todos | Mostrar opciones acordes al rol y rechazar en la base las operaciones que ese rol no tiene autorizadas. |
+| RF-05 | Todos | Consultar el calendario semanal con los horarios publicados y sus datos académicos. |
+| RF-06 | Administrador | Crear, consultar, editar y eliminar aulas; impedir números repetidos y capacidades inválidas. |
+| RF-07 | Administrador | Gestionar docentes, estudiantes, materias y cursos que se utilizan al planificar clases. |
+| RF-08 | Administrador | Crear un horario con día, hora inicial y final, aula, docente, materia y curso; informar si faltan datos o las horas son inválidas. |
+| RF-09 | Administrador | Rechazar al guardar o publicar un horario si se cruza el aula, el docente o el curso, o si el aula no cubre el aforo requerido. |
+| RF-10 | Administrador | Editar o eliminar horarios y gestionar sus estados Borrador, Publicado y Cancelado; solo Publicado aparece en el calendario. |
+| RF-11 | Administrador | Buscar y filtrar el historial de horarios por día, estado, materia, docente, curso o aula. |
+| RF-12 | Administrador | Consultar cuentas, cambiar roles y vincular una cuenta docente con su ficha; impedir que el registro público conceda permisos de administrador. |
+| RF-13 | Administrador | Generar reportes de recursos y horarios, un resumen institucional y exportaciones en CSV o PDF. |
+| RF-14 | Administrador | Consultar el resumen de asistencia por clase. |
+| RF-15 | Docente | Ver únicamente sus clases asignadas y los estudiantes inscritos en ellas. |
+| RF-16 | Docente | Registrar o corregir la asistencia de sus estudiantes por clase y fecha. |
+| RF-17 | Estudiante | Ver materias disponibles e inscribirse; bloquear la inscripción cuando falte cupo o exista cruce de horario. |
+| RF-18 | Estudiante | Retirarse de una materia inscrita y conservar el retiro en el historial. |
+| RF-19 | Estudiante | Consultar su historial personal de asistencia. |
 
-**Requerimientos no funcionales.** La interfaz ofrece navegación por rol y mensajes de error; las tareas de red se ejecutan en segundo plano para evitar que la ventana se congele; la base vuelve a verificar permisos y validaciones; `.env` se excluye del repositorio; las exportaciones CSV protegen celdas que podrían interpretarse como fórmulas. La aplicación requiere conectividad con Supabase y no ofrece recuperación de contraseña por correo.
+**Requisitos no funcionales y restricciones comprobables.**
+
+| Código | Atributo | Criterio y evidencia |
+| --- | --- | --- |
+| RNF-01 | Seguridad | Los permisos se verifican en funciones SQL y políticas de la base, además del menú visual. Una llamada sin autorización debe ser rechazada. |
+| RNF-02 | Integridad | Claves foráneas, restricciones y validaciones en Supabase impiden referencias inexistentes, cruces y aforo inválido incluso si se omite el formulario. |
+| RNF-03 | Protección de credenciales | El archivo `.env` se excluye de Git; el cliente usa la clave pública y nunca contiene `service_role`. Las contraseñas no se guardan en el informe. |
+| RNF-04 | Respuesta visual | Las consultas de red de las pantallas principales se ejecutan en segundo plano; la ventana muestra carga y bloquea el guardado mientras se procesa una operación. No se promete un tiempo fijo porque depende de la red. |
+| RNF-05 | Usabilidad | Cada rol tiene su navegación; formularios y mensajes indican datos faltantes, conflictos y resultado de la operación. |
+| RNF-06 | Mantenibilidad | El código separa vistas, controladores, modelos, conexión y reportes; `main.py` conecta las dependencias. Una regla de negocio puede cambiarse sin rehacer toda la pantalla. |
+| RNF-07 | Verificabilidad | Las reglas se cubren con pruebas automatizadas locales y la conexión puede comprobarse con `test_conexion.py` sin escribir registros. |
+| RNF-08 | Exportación segura | CSV neutraliza valores que podrían ejecutarse como fórmulas al abrir el archivo en una hoja de cálculo; PDF conserva una presentación legible. |
+| RNF-09 | Plataforma y disponibilidad | La versión documentada se ejecuta con Python 3.13 y dependencias de `requirements.txt`; para autenticar y consultar datos necesita acceso a Supabase. No se ofrece modo sin conexión. |
+| RNF-10 | Recuperación y respaldo | No hay recuperación de contraseña por correo ni respaldo automático garantizado en esta aplicación; el administrador debe conservar una copia externa de la base para la entrega. |
 
 ## 8. Arquitectura
 
 BeeWeek sigue el flujo Vista → Controlador → Modelo y adaptador de datos → Supabase. `main.py` crea los controladores y los inyecta en las vistas. Una vista recibe la acción y presenta la respuesta; el controlador valida y coordina; los modelos representan conceptos del dominio; `BeeWeekClient` traduce las operaciones al SDK y adjunta la sesión.
+
+![Esquema de arquitectura de BeeWeek](capturas/arquitectura_beeweek-1.png)
+
+**Figura A.** Arquitectura de BeeWeek siguiendo el estilo por capas del ejemplo proporcionado: tres actores, presentación, aplicación, dominio y persistencia. Las flechas muestran el flujo principal de las operaciones. El archivo ampliado es `docs/Diagrama_Arquitectura_BeeWeek.pdf`.
 
 | Capa | Archivos | Responsabilidad |
 | --- | --- | --- |

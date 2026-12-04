@@ -9,6 +9,8 @@ El [informe final](docs/Informe_Final_BeeWeek_POO.pdf) resume el problema,
 requerimientos, arquitectura, modelado, código, pruebas y conclusiones.
 El [UML ampliado](docs/Diagrama_UML_BeeWeek.pdf) muestra la herencia de
 personas y las relaciones usadas al construir los horarios.
+El [diagrama de arquitectura](docs/Diagrama_Arquitectura_BeeWeek.pdf) muestra
+los tres roles y el recorrido por las capas del sistema.
 
 ## Instalación
 
