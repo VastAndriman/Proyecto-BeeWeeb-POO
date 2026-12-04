@@ -1,14 +1,12 @@
 # BeeWeek: sistema de gestión y validación educativa
 
-**Universidad Laica Eloy Alfaro de Manabí**  
-**Facultad Ciencias de la Vida y Tecnología**  
-**Carrera:** Ingeniería de Software  
-**Asignatura:** Programación Orientada a Objetos  
-**Integrante identificado:** Yohan Barahona  
-**Periodo:** 2026-2  
+**Universidad Laica Eloy Alfaro de Manabí**
+**Facultad Ciencias de la Vida y Tecnología**
+**Carrera:** Ingeniería de Software
+**Asignatura:** Programación Orientada a Objetos
+**Estudiante:** Yohan Barahona
+**Periodo:** 2026-2
 **Fecha:** 4 de diciembre de 2026
-
-> Informe del proyecto de clase. Los nombres de otros integrantes y del docente pueden añadirse a la carátula antes de la entrega si corresponden al grupo.
 
 <!-- pagebreak -->
 
