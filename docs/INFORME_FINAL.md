@@ -261,37 +261,69 @@ La suite local ejecutó **83 pruebas aprobadas**. Se verificaron reglas de horar
 
 **Figura 3.** Inicio de sesión. Fuente: captura propia de BeeWeek.
 
-**16.1 Administrador.** El menú muestra gestión de recursos y usuarios; Inicio presenta aulas y horarios publicados. La captura omite la zona inferior donde aparece el correo personal.
+**16.1 Administrador.** El menú incluye Inicio, Calendario, planificación de horarios, recursos, cuentas, asistencia y reportes. Las capturas de esta sección se tomaron en la sesión real de Administrador; se recortó la zona inferior donde aparece el correo personal. Muestran las pantallas y controles disponibles sin modificar registros de la base.
 
 ![Figura 4. Panel del Administrador](capturas/07_admin_dashboard.png)
 
 **Figura 4.** Panel de Inicio de la cuenta Administrador con dos aulas y diez horarios activos. Fuente: captura real de BeeWeek.
 
-**16.2 Docente.** La cuenta vinculada consulta sus clases y abre el control de asistencia.
+![Figura 5. Registro de horarios del Administrador](capturas/admin_horarios.png)
 
-![Figura 5. Clases del docente de demostración](capturas/02_docente_clases.png)
+**Figura 5.** Registro de Horario: selección de día, horas, docente, aula, materia, curso y estado. La vista valida disponibilidad y aforo antes de guardar.
 
-**Figura 5.** La cuenta docente vinculada ve su clase y los alumnos inscritos. Fuente: captura propia de BeeWeek.
+![Figura 6. Gestión de aulas del Administrador](capturas/admin_aulas.png)
 
-![Figura 6. Control de asistencia docente](capturas/03_docente_asistencia.png)
+**Figura 6.** Gestión de Aulas: formulario, búsqueda, listado y botones para añadir, modificar o eliminar un aula.
 
-**Figura 6.** Selección de clase y fecha para cargar la lista de asistencia. Fuente: captura propia de BeeWeek. La imagen muestra la pantalla antes de pulsar «Cargar estudiantes».
+![Figura 7. Gestión de docentes del Administrador](capturas/admin_docentes.png)
 
-**16.3 Estudiante.** La cuenta de prueba ve las materias inscritas y su propio historial de asistencia.
+**Figura 7.** Gestión Docentes: registro y consulta de las cinco fichas docentes de demostración.
 
-![Figura 7. Inscripción de materias del estudiante](capturas/04_estudiante_materias.png)
+![Figura 8. Gestión de estudiantes del Administrador](capturas/admin_estudiantes.png)
 
-**Figura 7.** Materias disponibles e inscripciones de la cuenta estudiante. Fuente: captura propia de BeeWeek.
+**Figura 8.** Gestión Estudiantes: registro, búsqueda y listado de las cinco fichas estudiantiles de demostración.
 
-![Figura 8. Historial de asistencia estudiantil](capturas/05_estudiante_asistencia.png)
+![Figura 9. Materias y cursos del Administrador](capturas/admin_materias_cursos.png)
 
-**Figura 8.** Historial personal con cinco registros de ejemplo. Fuente: captura propia de BeeWeek.
+**Figura 9.** Materias y Cursos: formularios de alta y listados de asignaturas y paralelos.
 
-![Figura 9. Calendario semanal](capturas/06_calendario.png)
+![Figura 10. Gestión de usuarios del Administrador](capturas/admin_usuarios.png)
 
-**Figura 9.** Calendario con diez horarios publicados. Fuente: captura propia de BeeWeek.
+**Figura 10.** Gestión de Usuarios: cambio de rol y vinculación de una cuenta Docente con su ficha académica. La captura no muestra una operación de cambio ejecutada.
 
-Las imágenes muestran los tres roles. Las acciones de escritura se verifican mediante pruebas y restricciones de base; el informe no presenta cada captura como prueba integral de todas las operaciones.
+![Figura 11. Reportes del Administrador](capturas/admin_reportes.png)
+
+**Figura 11.** Reportes: vista generada de los diez horarios de demostración y selección del formato de exportación.
+
+![Figura 12. Resumen de asistencia del Administrador](capturas/admin_asistencia.png)
+
+**Figura 12.** Asistencia: resumen por clase con conteos de presentes, ausentes, atrasados y justificados.
+
+**16.2 Docente.** La cuenta vinculada consulta sus clases y abre el control de asistencia. Comparte la vista de Inicio y Calendario descrita en esta sección.
+
+![Figura 13. Clases del docente de demostración](capturas/02_docente_clases.png)
+
+**Figura 13.** La cuenta docente vinculada ve su clase y los alumnos inscritos. Fuente: captura propia de BeeWeek.
+
+![Figura 14. Control de asistencia docente](capturas/03_docente_asistencia.png)
+
+**Figura 14.** Selección de clase y fecha para cargar la lista de asistencia. Fuente: captura propia de BeeWeek. La imagen muestra la pantalla antes de pulsar «Cargar estudiantes».
+
+**16.3 Estudiante.** La cuenta de prueba ve las materias inscritas, puede retirarse y consulta su propio historial de asistencia. La captura de Calendario se tomó con este rol.
+
+![Figura 15. Inscripción de materias del estudiante](capturas/04_estudiante_materias.png)
+
+**Figura 15.** Materias disponibles e inscripciones de la cuenta estudiante. Fuente: captura propia de BeeWeek.
+
+![Figura 16. Historial de asistencia estudiantil](capturas/05_estudiante_asistencia.png)
+
+**Figura 16.** Historial personal con cinco registros de ejemplo. Fuente: captura propia de BeeWeek.
+
+![Figura 17. Calendario semanal](capturas/06_calendario.png)
+
+**Figura 17.** Calendario con diez horarios publicados. Fuente: captura propia de BeeWeek.
+
+Las imágenes cubren las pantallas principales de los tres roles. Las acciones de escritura se verifican mediante pruebas y restricciones de base; una captura de un formulario no demuestra por sí sola que se haya guardado un cambio.
 
 ## 17. Dificultades y soluciones
 
