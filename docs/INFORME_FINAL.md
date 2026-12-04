@@ -229,33 +229,43 @@ Los reportes reutilizan datos de aulas y horarios. `VisitanteResumenInstituciona
 
 ## 16. Pruebas y evidencias visuales
 
-La suite local ejecutó **83 pruebas aprobadas**. Se verificaron reglas de horarios, permisos de interfaz, controladores, reportes, estados, inscripciones, asistencia y sobrecarga de aforo. `test_conexion.py` confirmó una consulta de solo lectura a Supabase. También se iniciaron sesiones reales de demostración con una cuenta docente y otra estudiantil y se abrieron sus pantallas. Las capturas siguientes son de la interfaz real; ilustran el resultado visible, pero una imagen por sí sola no prueba todas las operaciones de guardado.
+La suite local ejecutó **83 pruebas aprobadas**. Se verificaron reglas de horarios, permisos de interfaz, controladores, reportes, estados, inscripciones, asistencia y sobrecarga de aforo. `test_conexion.py` confirmó una consulta de solo lectura a Supabase. También se iniciaron sesiones reales de demostración con una cuenta docente y otra estudiantil y se abrieron sus pantallas. La cuenta personal de Administrador se abrió para documentar su panel. Las capturas siguientes son de la interfaz real; ilustran el resultado visible, pero una imagen por sí sola no prueba todas las operaciones de guardado.
 
 ![Figura 3. Pantalla de acceso de BeeWeek](capturas/01_login.png)
 
 **Figura 3.** Inicio de sesión. Fuente: captura propia de BeeWeek.
 
-![Figura 4. Clases del docente de demostración](capturas/02_docente_clases.png)
+**16.1 Administrador.** El menú muestra gestión de recursos y usuarios; Inicio presenta aulas y horarios publicados. La captura omite la zona inferior donde aparece el correo personal.
 
-**Figura 4.** La cuenta docente vinculada ve su clase y los alumnos inscritos. Fuente: captura propia de BeeWeek.
+![Figura 4. Panel del Administrador](capturas/07_admin_dashboard.png)
 
-![Figura 5. Control de asistencia docente](capturas/03_docente_asistencia.png)
+**Figura 4.** Panel de Inicio de la cuenta Administrador con dos aulas y diez horarios activos. Fuente: captura real de BeeWeek.
 
-**Figura 5.** Selección de clase y fecha para cargar la lista de asistencia. Fuente: captura propia de BeeWeek. La imagen muestra la pantalla antes de pulsar «Cargar estudiantes».
+**16.2 Docente.** La cuenta vinculada consulta sus clases y abre el control de asistencia.
 
-![Figura 6. Inscripción de materias del estudiante](capturas/04_estudiante_materias.png)
+![Figura 5. Clases del docente de demostración](capturas/02_docente_clases.png)
 
-**Figura 6.** Materias disponibles e inscripciones de la cuenta estudiante. Fuente: captura propia de BeeWeek.
+**Figura 5.** La cuenta docente vinculada ve su clase y los alumnos inscritos. Fuente: captura propia de BeeWeek.
 
-![Figura 7. Historial de asistencia estudiantil](capturas/05_estudiante_asistencia.png)
+![Figura 6. Control de asistencia docente](capturas/03_docente_asistencia.png)
 
-**Figura 7.** Historial personal con cinco registros de ejemplo. Fuente: captura propia de BeeWeek.
+**Figura 6.** Selección de clase y fecha para cargar la lista de asistencia. Fuente: captura propia de BeeWeek. La imagen muestra la pantalla antes de pulsar «Cargar estudiantes».
 
-![Figura 8. Calendario semanal](capturas/06_calendario.png)
+**16.3 Estudiante.** La cuenta de prueba ve las materias inscritas y su propio historial de asistencia.
 
-**Figura 8.** Calendario con diez horarios publicados. Fuente: captura propia de BeeWeek.
+![Figura 7. Inscripción de materias del estudiante](capturas/04_estudiante_materias.png)
 
-La interfaz de Administrador se ha comprobado en sesiones anteriores y mediante pruebas de permisos, pero no se adjunta una captura nueva de esa cuenta en este informe. Así se distingue entre evidencia visual disponible y verificación automatizada.
+**Figura 7.** Materias disponibles e inscripciones de la cuenta estudiante. Fuente: captura propia de BeeWeek.
+
+![Figura 8. Historial de asistencia estudiantil](capturas/05_estudiante_asistencia.png)
+
+**Figura 8.** Historial personal con cinco registros de ejemplo. Fuente: captura propia de BeeWeek.
+
+![Figura 9. Calendario semanal](capturas/06_calendario.png)
+
+**Figura 9.** Calendario con diez horarios publicados. Fuente: captura propia de BeeWeek.
+
+Las imágenes muestran los tres roles. Las acciones de escritura se verifican mediante pruebas y restricciones de base; el informe no presenta cada captura como prueba integral de todas las operaciones.
 
 ## 17. Dificultades y soluciones
 
@@ -272,7 +282,7 @@ La interfaz de Administrador se ha comprobado en sesiones anteriores y mediante 
 
 BeeWeek cumple su objetivo académico de organizar recursos y horarios con restricciones de cruce y aforo, además de mostrar operaciones distintas para Administrador, Docente y Estudiante. La clase abstracta `Persona`, los modelos, los controladores y las estrategias de exportación permiten señalar en el código abstracción, encapsulamiento, herencia, polimorfismo e inyección de dependencias. Singleton, Factory Method, Builder, Adapter, Observer, State, Strategy y Visitor se vinculan con casos de uso observables.
 
-Las 83 pruebas aprobadas y las consultas reales proporcionan evidencia de las reglas implementadas; las capturas muestran el recorrido de Docente y Estudiante. No se afirma una verificación manual exhaustiva de cada pantalla. La falta de verificación de correo, recuperación de contraseña y respaldo completo limita el uso institucional real, pero no impide la demostración académica prevista.
+Las 83 pruebas aprobadas y las consultas reales proporcionan evidencia de las reglas implementadas; las capturas muestran los tres roles. No se afirma una verificación manual exhaustiva de cada pantalla. La falta de verificación de correo, recuperación de contraseña y respaldo completo limita el uso institucional real, pero no impide la demostración académica prevista.
 
 ## 19. Recomendaciones
 
