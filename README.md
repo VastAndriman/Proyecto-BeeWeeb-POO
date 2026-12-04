@@ -5,6 +5,8 @@ validación de cruces y aforo.
 
 Para la entrega, consulta la [guía de exposición](docs/GUIA_EXPOSICION.md) y la
 [documentación técnica](docs/DOCUMENTACION_TECNICA.md).
+El [informe final](docs/Informe_Final_BeeWeek_POO.pdf) resume el problema,
+requerimientos, arquitectura, modelado, código, pruebas y conclusiones.
 
 ## Instalación
 
