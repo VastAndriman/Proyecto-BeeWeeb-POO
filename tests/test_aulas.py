@@ -3,10 +3,19 @@ from types import SimpleNamespace
 from unittest.mock import Mock
 
 from controladores.aulas_controller import AulasController
+from modelos.aula import Aula
 from vistas.aulas_view import AulasView
 
 
 class AulasTests(unittest.TestCase):
+    def test_sobrecarga_compara_aforo_en_el_limite(self):
+        aula = Aula("101", 40, "Laboratorio")
+        self.assertTrue(aula >= 40)
+        self.assertFalse(aula >= 41)
+        self.assertTrue(aula.validar_aforo(20))
+        with self.assertRaises(TypeError):
+            _ = aula >= "40"
+
     def test_guardado_avisa_si_falla_recarga_posterior(self):
         vista = SimpleNamespace(
             controller=Mock(), mensaje=Mock(),

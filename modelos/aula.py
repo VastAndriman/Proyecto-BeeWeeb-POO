@@ -8,6 +8,12 @@ class Aula:
         self.db = db_client
 
     def validar_aforo(self, cantidad_estudiantes: int) -> bool:
+        return self >= cantidad_estudiantes
+
+    def __ge__(self, cantidad_estudiantes):
+        """Sobrecarga >= para comparar el aforo con un número de estudiantes."""
+        if not isinstance(cantidad_estudiantes, int):
+            return NotImplemented
         return self.__capacidad >= cantidad_estudiantes
 
     @property
