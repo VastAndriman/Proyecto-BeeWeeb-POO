@@ -121,7 +121,17 @@ Las funciones SQL comprueban el rol además de ocultar opciones en la interfaz. 
 
 ## 9. Modelado UML
 
-El diagrama del informe PDF muestra `Persona` como clase abstracta y las tres clases hijas. Un segundo diagrama relaciona `HorarioPreparado` con `Aula`, `Docente`, `Materia` y `Curso` por sus identificadores. En la base, los horarios tienen claves foráneas y validación de integridad. `Estudiante` conserva `curso_id` para el paralelo; las inscripciones relacionan estudiante, materia y curso. Las asociaciones se modelan mediante identificadores porque las operaciones de persistencia se realizan sobre PostgreSQL.
+El primer diagrama representa `Persona` como clase abstracta y las tres clases hijas. Incluye atributos, operaciones, visibilidad (`+`, `#`, `-`), herencia y la referencia opcional del estudiante a un curso.
+
+![Figura 1. UML de personas y roles](capturas/uml-1.png)
+
+**Figura 1.** Diagrama de clases de personas y roles, elaborado a partir de `modelos/`.
+
+El segundo diagrama relaciona `HorarioPreparado` con `Aula`, `Docente`, `Materia` y `Curso` por sus identificadores. `HorarioBuilder` crea el objeto preparado. En Supabase, los horarios tienen claves foráneas y validación de integridad. Las líneas discontinuas indican dependencias o referencias por identificador, no objetos anidados en memoria.
+
+![Figura 2. UML de planificación de horarios](capturas/uml-2.png)
+
+**Figura 2.** Diagrama de clases de planificación, elaborado a partir de `patrones_creacionales_beeweek.py` y `modelos/`. La versión ampliada se entrega también como `docs/Diagrama_UML_BeeWeek.pdf`.
 
 ## 10. Fundamentos de POO
 
@@ -221,29 +231,29 @@ Los reportes reutilizan datos de aulas y horarios. `VisitanteResumenInstituciona
 
 La suite local ejecutó **83 pruebas aprobadas**. Se verificaron reglas de horarios, permisos de interfaz, controladores, reportes, estados, inscripciones, asistencia y sobrecarga de aforo. `test_conexion.py` confirmó una consulta de solo lectura a Supabase. También se iniciaron sesiones reales de demostración con una cuenta docente y otra estudiantil y se abrieron sus pantallas. Las capturas siguientes son de la interfaz real; ilustran el resultado visible, pero una imagen por sí sola no prueba todas las operaciones de guardado.
 
-![Figura 1. Pantalla de acceso de BeeWeek](capturas/01_login.png)
+![Figura 3. Pantalla de acceso de BeeWeek](capturas/01_login.png)
 
-**Figura 1.** Inicio de sesión. Fuente: captura propia de BeeWeek.
+**Figura 3.** Inicio de sesión. Fuente: captura propia de BeeWeek.
 
-![Figura 2. Clases del docente de demostración](capturas/02_docente_clases.png)
+![Figura 4. Clases del docente de demostración](capturas/02_docente_clases.png)
 
-**Figura 2.** La cuenta docente vinculada ve su clase y los alumnos inscritos. Fuente: captura propia de BeeWeek.
+**Figura 4.** La cuenta docente vinculada ve su clase y los alumnos inscritos. Fuente: captura propia de BeeWeek.
 
-![Figura 3. Control de asistencia docente](capturas/03_docente_asistencia.png)
+![Figura 5. Control de asistencia docente](capturas/03_docente_asistencia.png)
 
-**Figura 3.** Selección de clase y fecha para cargar la lista de asistencia. Fuente: captura propia de BeeWeek. La imagen muestra la pantalla antes de pulsar «Cargar estudiantes».
+**Figura 5.** Selección de clase y fecha para cargar la lista de asistencia. Fuente: captura propia de BeeWeek. La imagen muestra la pantalla antes de pulsar «Cargar estudiantes».
 
-![Figura 4. Inscripción de materias del estudiante](capturas/04_estudiante_materias.png)
+![Figura 6. Inscripción de materias del estudiante](capturas/04_estudiante_materias.png)
 
-**Figura 4.** Materias disponibles e inscripciones de la cuenta estudiante. Fuente: captura propia de BeeWeek.
+**Figura 6.** Materias disponibles e inscripciones de la cuenta estudiante. Fuente: captura propia de BeeWeek.
 
-![Figura 5. Historial de asistencia estudiantil](capturas/05_estudiante_asistencia.png)
+![Figura 7. Historial de asistencia estudiantil](capturas/05_estudiante_asistencia.png)
 
-**Figura 5.** Historial personal con cinco registros de ejemplo. Fuente: captura propia de BeeWeek.
+**Figura 7.** Historial personal con cinco registros de ejemplo. Fuente: captura propia de BeeWeek.
 
-![Figura 6. Calendario semanal](capturas/06_calendario.png)
+![Figura 8. Calendario semanal](capturas/06_calendario.png)
 
-**Figura 6.** Calendario con diez horarios publicados. Fuente: captura propia de BeeWeek.
+**Figura 8.** Calendario con diez horarios publicados. Fuente: captura propia de BeeWeek.
 
 La interfaz de Administrador se ha comprobado en sesiones anteriores y mediante pruebas de permisos, pero no se adjunta una captura nueva de esa cuenta en este informe. Así se distingue entre evidencia visual disponible y verificación automatizada.
 
