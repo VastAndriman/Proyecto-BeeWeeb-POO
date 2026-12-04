@@ -132,7 +132,7 @@ BeeWeek sigue el flujo Vista → Controlador → Modelo y adaptador de datos →
 
 ![Esquema de arquitectura de BeeWeek](capturas/arquitectura_beeweek-1.png)
 
-**Figura A.** Arquitectura de BeeWeek siguiendo el estilo por capas del ejemplo proporcionado: tres actores, presentación, aplicación, dominio y persistencia. Las flechas muestran el flujo principal de las operaciones. El archivo ampliado es `docs/Diagrama_Arquitectura_BeeWeek.pdf`.
+**Figura A.** Arquitectura de BeeWeek: tres roles, presentación, controladores, dominio y persistencia. Las flechas indican el flujo principal de una operación. El diagrama ampliado está en `docs/Diagrama_Arquitectura_BeeWeek.pdf`.
 
 | Capa | Archivos | Responsabilidad |
 | --- | --- | --- |
