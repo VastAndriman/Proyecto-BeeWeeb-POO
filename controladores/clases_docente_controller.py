@@ -1,5 +1,5 @@
 class ClasesDocenteController:
-    """Consulta clases propias; la base resuelve la identidad desde la sesion."""
+    "Consulta clases propias; la base resuelve la identidad desde la sesion."
 
     def __init__(self, db_client):
         self.db = db_client
