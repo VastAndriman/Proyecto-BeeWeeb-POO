@@ -1,4 +1,4 @@
-"""Filtros del historial sobre datos ya cargados, sin consultar la red."""
+"Filtros del historial sobre datos ya cargados, sin consultar la red."
 
 import unicodedata
 
