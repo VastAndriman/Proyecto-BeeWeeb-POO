@@ -1,5 +1,5 @@
 class InscripcionesController:
-    """Operaciones del alumno; la identidad y los permisos se validan en la base."""
+    "Operaciones del alumno; la identidad y los permisos se validan en la base."
 
     def __init__(self, db_client):
         self.db = db_client
