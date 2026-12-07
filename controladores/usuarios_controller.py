@@ -1,5 +1,5 @@
 class UsuariosController:
-    """Gestiona cuentas mediante operaciones verificadas en Supabase."""
+    "Gestiona cuentas mediante operaciones verificadas en Supabase."
 
     ROLES = ("Administrador", "Docente", "Estudiante")
 
