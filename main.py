@@ -498,7 +498,13 @@ class BeeWeekApp(ctk.CTk):
         self.auth_controller.cerrar_sesion()
         for nombre, vista in list(self.vistas.items()):
             if nombre != "dashboard":
+                # CTkScrollableFrame empaqueta un contenedor externo que
+                # destroy() no elimina; si queda, ocupa espacio al reingresar.
+                contenedor = getattr(vista, "_parent_frame", None)
+                vista.pack_forget()
                 vista.destroy()
+                if contenedor is not None:
+                    contenedor.destroy()
                 del self.vistas[nombre]
         self.rol_actual = None
         self.mostrar_login()

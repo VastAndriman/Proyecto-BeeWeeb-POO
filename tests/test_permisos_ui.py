@@ -127,7 +127,9 @@ class PermisosUiTests(unittest.TestCase):
         )
         BeeWeekApp.cerrar_sesion(app)
         self.assertEqual(list(app.vistas), ["dashboard"])
+        asistencia.pack_forget.assert_called_once_with()
         asistencia.destroy.assert_called_once_with()
+        asistencia._parent_frame.destroy.assert_called_once_with()
         app.auth_controller.cerrar_sesion.assert_called_once_with()
 
 
