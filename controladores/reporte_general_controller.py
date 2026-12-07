@@ -1,4 +1,4 @@
-"""Construye el reporte general a partir de modelos visitables."""
+"Construye el reporte general a partir de modelos visitables."
 
 from controladores.horario_controller import HorarioController
 from modelos.aula import Aula
