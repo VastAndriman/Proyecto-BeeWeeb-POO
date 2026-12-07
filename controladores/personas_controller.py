@@ -1,4 +1,4 @@
-"""Operaciones de docentes y estudiantes fuera de la interfaz gráfica."""
+"Operaciones de docentes y estudiantes fuera de la interfaz gráfica."
 
 from conexion.supabase_client import SupabaseConnection
 from patrones_creacionales_beeweek import CreadorDocente, CreadorEstudiante
