@@ -56,6 +56,9 @@ y aplica en su SQL Editor, en este orden:
     autorización del administrador y muestra únicamente sus clases y alumnos.
 13. `supabase_asistencia.sql`: permite al docente marcar asistencia por fecha;
     el estudiante ve su historial y el administrador un resumen por clase.
+14. `supabase_plazo_retiro.sql`: permite al estudiante retirarse solo durante
+    el primer mes calendario desde su inscripción. Una reinscripción después
+    de un retiro inicia un plazo nuevo.
 
 Las migraciones se aplican de forma transaccional con la herramienta de Supabase.
 Si alguna falla, revisa el mensaje y corrige el problema antes de iniciar la
@@ -100,8 +103,9 @@ estas cuentas se guardan **fuera del repositorio** en
    puedes revisar las cuentas docentes y sus vínculos. En Asistencia se muestra
    un resumen. En Reportes puedes exportar CSV o PDF.
 2. **Estudiante:** entra, por ejemplo, con `demo_camila`. En Mis materias verás
-   sus inscripciones. Puedes retirarte de una materia y volver a inscribirte;
-   Mi asistencia conserva los registros de clases anteriores.
+   sus inscripciones. Puedes retirarte durante el primer mes desde la fecha
+   de inscripción y volver a inscribirte si hay cupo; Mi asistencia conserva
+   los registros de clases anteriores.
 3. **Docente:** entra, por ejemplo, con `demo_sofia`. Mis clases muestra sus
    horarios y alumnos. En Asistencia selecciona una clase y carga estudiantes;
    la fecha se propone según el día de esa clase. Puedes corregir el estado de

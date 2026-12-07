@@ -1,9 +1,10 @@
 import unittest
+from datetime import datetime, timedelta, timezone
 from types import SimpleNamespace
 from unittest.mock import Mock
 
 from conexion.supabase_client import BeeWeekClient
-from controladores.inscripciones_controller import InscripcionesController
+from controladores.inscripciones_controller import InscripcionesController, plazo_retiro
 
 
 class InscripcionesTests(unittest.TestCase):
@@ -37,6 +38,20 @@ class InscripcionesTests(unittest.TestCase):
             "beeweek_student_withdraw", {"p_token": "a" * 64,
                                         "p_materia_id": 1, "p_curso_id": 2}))
         self.supabase.table.assert_not_called()
+
+    def test_plazo_retiro_vence_despues_de_un_mes_calendario(self):
+        inicio = "2026-11-07T10:00:00+00:00"
+        limite = datetime(2026, 12, 7, 10, tzinfo=timezone.utc)
+        self.assertEqual(plazo_retiro(inicio, limite), (limite, True))
+        self.assertEqual(plazo_retiro(inicio, limite + timedelta(seconds=1)),
+                         (limite, False))
+
+    def test_plazo_retiro_ajusta_fin_de_mes(self):
+        inicio = "2026-01-31T12:00:00Z"
+        limite = datetime(2026, 2, 28, 12, tzinfo=timezone.utc)
+        self.assertEqual(plazo_retiro(inicio, limite), (limite, True))
+        self.assertEqual(plazo_retiro(inicio, limite + timedelta(minutes=1)),
+                         (limite, False))
 
 
 if __name__ == "__main__":
