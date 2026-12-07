@@ -1,4 +1,4 @@
-"""Operaciones de aulas independientes de los widgets de la interfaz."""
+"Operaciones de aulas independientes de los widgets de la interfaz."
 
 from conexion.supabase_client import SupabaseConnection
 from modelos.aula import Aula
