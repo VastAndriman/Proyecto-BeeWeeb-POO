@@ -1,4 +1,4 @@
-"""Ejecuta consultas remotas sin bloquear el hilo de Tkinter."""
+"Ejecuta consultas remotas sin bloquear el hilo de Tkinter."
 
 from concurrent.futures import ThreadPoolExecutor
 from tkinter import TclError
