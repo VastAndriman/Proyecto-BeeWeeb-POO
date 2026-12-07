@@ -1,4 +1,4 @@
-"""State: las acciones disponibles dependen del estado del horario."""
+"State: las acciones disponibles dependen del estado del horario."
 
 
 class EstadoHorario:
