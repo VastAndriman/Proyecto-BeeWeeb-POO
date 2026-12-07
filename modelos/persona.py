@@ -13,5 +13,5 @@ class Persona(ABC):
 
     @abstractmethod
     def obtener_tipo(self) -> str:
-        """Devuelve el tipo de persona que representa la clase hija."""
+        "Devuelve el tipo de persona que representa la clase hija."
         pass
