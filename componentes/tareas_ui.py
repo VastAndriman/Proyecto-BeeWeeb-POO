@@ -8,7 +8,7 @@ _executor = ThreadPoolExecutor(max_workers=4, thread_name_prefix="beeweek-red")
 
 
 def iniciar_tarea(widget, trabajo, al_terminar, al_fallar):
-    """Trabajo en segundo plano; los callbacks siempre corren en la interfaz."""
+    "Trabajo en segundo plano; los callbacks siempre corren en la interfaz."
     futuro = _executor.submit(trabajo)
 
     def revisar():
