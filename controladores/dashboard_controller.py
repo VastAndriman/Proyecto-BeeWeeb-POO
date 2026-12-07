@@ -1,4 +1,4 @@
-"""Datos y resumen semanal del panel de inicio."""
+"Datos y resumen semanal del panel de inicio."
 
 from conexion.supabase_client import SupabaseConnection
 from modelos.estado_horario import estado_horario
