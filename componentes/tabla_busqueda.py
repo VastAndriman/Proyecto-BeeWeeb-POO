@@ -22,7 +22,7 @@ def filtrar_registros(registros, campos, texto):
 
 
 class TablaBusqueda(ctk.CTkFrame):
-    """Tabla legible con búsqueda local; no vuelve a consultar la base al filtrar."""
+    "Tabla legible con búsqueda local; no vuelve a consultar la base al filtrar."
 
     def __init__(self, master, columnas, *, on_select=None):
         super().__init__(master, fg_color="transparent")
